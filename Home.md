@@ -4,12 +4,12 @@ Welcome to the ceng-407-408-2025-2026-AI-Supported-Lung-Nodule-Detection-and-Cla
 AI-Supported Lung Nodule Detection and Classification Using Medical Imaging
 
 Team Members
-- Can Berk Meşe  
-- Orkun Oğuztürk  
-- Barbaros Murat Dönmez
-- Ömer Faruk Şahin
-- Furkan Çoban
-- Arda Kaan Bakır
+- Can Berk Meşe 202111045
+- Orkun Oğuztürk  202111078
+- Barbaros Murat Dönmez 202011019
+- Ömer Faruk Şahin 202111073
+- Furkan Çoban 202011204
+- Arda Kaan Bakır 202111064 
 
 Supervisor
 Dr. Öğr. Üyesi Doç. Dr. Ayşe Nurdan SARAN
