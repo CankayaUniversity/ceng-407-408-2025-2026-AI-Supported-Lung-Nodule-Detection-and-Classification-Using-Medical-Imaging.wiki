@@ -1,4 +1,4 @@
-- [Home](Home)
+- **Home**
 - [Introduction](Introduction)
 - [System Requirements](System-Requirements)
 - [System Design](System-Design)
@@ -7,3 +7,4 @@
 - [Results and Discussion](Results-and-Discussion)
 - [Conclusion and Future Work](Conclusion-and-Future-Work)
 - [References](References)
+
