@@ -1,57 +1,106 @@
-System Requirements
-This project relies on specific hardware and software configurations to handle medical image processing and deep learning model training efficiently.
+## System Requirements
 
-1. Hardware Requirements
-Since the project utilizes 3D/2.5D Convolutional Neural Networks (CNNs) and large volumetric datasets, a CUDA-enabled GPU is essential.
+This project relies on specific hardware and software configurations to efficiently
+process medical images and train deep learning models for lung nodule analysis.
 
-GPU: High-performance NVIDIA GPU is recommended.
+---
 
+### Hardware Requirements
 
-Reason: Training 2.5D models requires significant VRAM, although less than full 3D models.
+Due to the use of 2.5D/3D convolutional neural networks (CNNs) and large volumetric
+medical imaging datasets, the following hardware components are recommended.
 
+#### GPU
 
+- **Requirement:** CUDA-enabled NVIDIA GPU
+- **Recommendation:** High-performance NVIDIA GPU (e.g., RTX series)
 
-Optimization: The system uses Mixed Precision training, which benefits from NVIDIA Tensor Cores.
+**Reason:**  
+Training 2.5D models requires significant GPU memory, although less than full 3D CNNs.
 
-RAM: 16 GB or higher.
+**Optimization:**  
+The system employs **Mixed Precision Training**, which benefits from NVIDIA Tensor Cores
+to accelerate training and reduce memory consumption.
 
+---
 
-Reason: The CacheDataset strategy loads transformed data into memory to accelerate training speed.
+#### System Memory (RAM)
 
-Storage: SSD recommended.
+- **Requirement:** 16 GB RAM or higher
 
+**Reason:**  
+The use of MONAI’s `CacheDataset` strategy loads preprocessed data into memory to
+significantly accelerate training and validation.
 
-Reason: Fast I/O is crucial for loading thousands of DICOM/NIfTI files during the preprocessing stage.
+---
 
-2. Software Prerequisites
-The entire pipeline is built on the Python ecosystem, leveraging the MONAI framework for medical AI.
+#### Storage
 
+- **Recommendation:** Solid State Drive (SSD)
 
-Programming Language: Python 3.8+ 
+**Reason:**  
+Fast I/O performance is essential for efficiently loading and preprocessing large
+collections of DICOM and NIfTI files.
 
+---
 
-Deep Learning Framework: PyTorch (Backend for MONAI) 
+### Software Requirements
 
-Core Library: MONAI (Medical Open Network for AI)
+The complete development pipeline is implemented within the Python ecosystem, with
+MONAI serving as the primary medical AI framework.
 
+- **Programming Language:** Python 3.8 or higher
+- **Deep Learning Framework:** PyTorch (backend for MONAI)
+- **Core Library:** MONAI (Medical Open Network for AI)
 
-Modules used: monai.transforms, monai.networks, monai.metrics, monai.visualize.
+#### MONAI Modules Used
 
+- `monai.transforms`
+- `monai.networks`
+- `monai.metrics`
+- `monai.visualize`
 
-Data Formats: Support for DICOM and NIfTI standards.
+---
 
-3. Visualization & Deployment Tools
-To fulfill the requirement of being a "clinically deployable" system, the project integrates with standard medical viewers.
+### Data Formats
 
-3D Slicer: An open-source software for medical image analysis.
+The system supports standard medical imaging formats:
 
+- **DICOM** (Digital Imaging and Communications in Medicine)
+- **NIfTI** (Neuroimaging Informatics Technology Initiative)
 
-Usage: Used via MONAI Label to view AI-generated segmentation masks and heatmaps directly on patient scans.
+These formats ensure compatibility with clinical workflows and medical imaging tools.
 
-OHIF Viewer: A web-based medical image viewer.
+---
 
+### Visualization and Deployment Tools
 
-Usage: Simulates a hospital PACS environment where radiologists can review the AI's malignancy probability scores.
+To satisfy the requirement of clinical applicability, the system integrates with
+widely used medical image visualization platforms.
 
-4. Dataset Access
-LIDC-IDRI: Publicly available via The Cancer Imaging Archive (TCIA). Access requires acceptance of the data usage license.
+#### 3D Slicer
+
+- **Description:** Open-source software for medical image analysis
+- **Usage:**  
+  Integrated via **MONAI Label** to visualize AI-generated segmentation masks and
+  heatmaps directly on patient scans.
+
+---
+
+#### OHIF Viewer
+
+- **Description:** Web-based medical image viewer
+- **Usage:**  
+  Simulates a hospital PACS environment where radiologists can review malignancy
+  probability scores produced by the AI model.
+
+---
+
+### Dataset Access
+
+- **Dataset:** LIDC-IDRI
+- **Source:** The Cancer Imaging Archive (TCIA)
+
+**Access Conditions:**  
+The dataset is publicly available but requires acceptance of the TCIA data usage
+license prior to download.
