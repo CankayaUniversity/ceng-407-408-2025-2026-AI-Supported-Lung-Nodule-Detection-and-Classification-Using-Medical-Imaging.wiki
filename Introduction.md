@@ -1,4 +1,3 @@
-## Introduction
 
 ### Lung Cancer and Early Detection
 
