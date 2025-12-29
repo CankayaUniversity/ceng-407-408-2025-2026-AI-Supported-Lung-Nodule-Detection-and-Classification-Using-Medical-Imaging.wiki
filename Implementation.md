@@ -1,73 +1,121 @@
-Implementation
+### Dataset: LIDC-IDRI
 
-1. Dataset: LIDC-IDRI
-This project utilizes the Lung Image Database Consortium and Image Database Resource Initiative (LIDC-IDRI) dataset, widely recognized as the standard benchmark for pulmonary nodule analysis.
+This project utilizes the **Lung Image Database Consortium and Image Database Resource
+Initiative (LIDC-IDRI)** dataset, which is widely recognized as the standard benchmark
+for pulmonary nodule analysis.
 
-Dataset Composition
-Volume: 1,018 patient studies containing thoracic CT scans and XML annotations.
-Annotations: Markings provided by four experienced thoracic radiologists, including nodule contours and malignancy scores.
+#### Dataset Composition
 
-Data Selection Criteria
-To ensure high-quality training data for the binary classification task:
-Nodule Size: Only nodules > 3 mm are included, as they are radiologically significant
-Malignancy Scores: Radiologists assign a score from 1 to 5.
-Benign: Scores 1 and 2.
-Malignant: Scores 4 and 5.
-Excluded: Nodules with a score of 3 (Indeterminate) are excluded to prevent label noise and improve model accuracy.
+- **Volume:**  
+  1,018 patient studies containing thoracic CT scans and XML annotations.
 
+- **Annotations:**  
+  Markings provided by four experienced thoracic radiologists, including nodule contours
+  and malignancy scores.
 
-2. Preprocessing Pipeline
+---
 
-We implemented a standardized 7-step preprocessing pipeline to prepare raw DICOM data for the deep learning models.
+### Data Selection Criteria
 
-1.Load DICOM Images: Raw CT slices are loaded to construct the full 3D lung volume.
-2.Parse Annotations: XML files are parsed to extract nodule center coordinates (x, y, z) and malignancy labels.
-3.HU Normalization: Intensity values are clipped to a clinical lung window of [-1000, 400] HU and scaled to the [0, 1] range.
-4.Slice Selection: The specific axial slice containing the nodule center is identified. For the 2.5D approach, adjacent slices (typically 5 to 9) are stacked as channels.
-5.Crop Nodule: A fixed-size patch (e.g., 64x64 or 128x128) centered on the nodule is cropped to isolate the Region of Interest (ROI).
-6.Data Augmentation: Stochastic transformations such as Flip, Rotation, Zoom, and Gaussian Noise are applied during training to prevent overfitting
-7.Save: Processed patches are saved in .png or .npy format for efficient loading.
+To ensure high-quality training data for the binary classification task, the following
+selection criteria are applied:
 
+- **Nodule Size:**  
+  Only nodules larger than **3 mm** are included, as they are radiologically significant.
 
-3. Deep Learning Workflow
+- **Malignancy Scores:**  
+  Radiologists assign a malignancy score ranging from **1 to 5**:
+  - **Benign:** Scores **1** and **2**
+  - **Malignant:** Scores **4** and **5**
+  - **Excluded:** Score **3** (Indeterminate) is excluded to reduce label noise and improve
+    model accuracy.
 
-The system follows a sequential pipeline consisting of segmentation, post-processing, and classification.
+---
 
-Stage 1: Segmentation
+### Preprocessing Pipeline
 
-Model: SegResNet (MONAI implementation).
+A standardized **7-step preprocessing pipeline** is implemented to prepare raw DICOM data
+for deep learning models.
 
-Input: Preprocessed full-slice images.
+1. **Load DICOM Images:**  
+   Raw CT slices are loaded to construct the full 3D lung volume.
 
-Output: A binary mask delineating the tumor boundaries.
+2. **Parse Annotations:**  
+   XML files are parsed to extract nodule center coordinates *(x, y, z)* and malignancy
+   labels.
 
-Purpose: To automatically localize the nodule without manual intervention.
+3. **HU Normalization:**  
+   Intensity values are clipped to a clinical lung window of **[-1000, 400] HU** and scaled
+   to the **[0, 1]** range.
 
+4. **Slice Selection:**  
+   The axial slice containing the nodule center is identified. For the 2.5D approach,
+   adjacent slices (typically **5–9**) are stacked as channels.
 
-Stage 2: Post-Processing & ROI Extraction
+5. **Crop Nodule:**  
+   A fixed-size patch (**64×64** or **128×128**) centered on the nodule is cropped to isolate
+   the Region of Interest (ROI).
 
-Operation: The binary mask is applied to the original image via element-wise multiplication.
+6. **Data Augmentation:**  
+   Stochastic transformations such as **Flip, Rotation, Zoom, and Gaussian Noise** are
+   applied during training to prevent overfitting.
 
+7. **Save Processed Data:**  
+   Processed patches are saved in **.png** or **.npy** format for efficient loading.
 
-Result: Background noise is eliminated, resulting in a clean Region of Interest (ROI) containing only the tumor tissue.
+---
 
+### Deep Learning Workflow
 
-Stage 3: Classification
+The system follows a sequential pipeline consisting of **segmentation, post-processing,
+and classification**.
 
-Model: DenseNet121 (adapted for 2.5D input).
+---
 
-Input: The focused ROI images.
+#### Stage 1: Segmentation
 
-Output: Probability score for Benign vs. Malignant.
+- **Model:**  
+  SegResNet (MONAI implementation)
 
+- **Input:**  
+  Preprocessed full-slice images
 
-Explainability: Integrated Grad-CAM generates heatmaps to visualize the decision-making process.
+- **Output:**  
+  Binary mask delineating tumor boundaries
 
+- **Purpose:**  
+  Automatically localize lung nodules without manual intervention
 
-4. Algorithms & Technologies
-The following technologies and strategies were selected to optimize the pipeline:
+---
 
-### Key Algorithms & Technologies
+#### Stage 2: Post-Processing and ROI Extraction
+
+- **Operation:**  
+  The binary segmentation mask is applied to the original image via element-wise
+  multiplication.
+
+- **Result:**  
+  Background noise is eliminated, producing a clean ROI containing only tumor tissue.
+
+---
+
+#### Stage 3: Classification
+
+- **Model:**  
+  DenseNet121 adapted for **2.5D input**
+
+- **Input:**  
+  ROI images extracted from the segmentation stage
+
+- **Output:**  
+  Probability score for **Benign vs. Malignant**
+
+- **Explainability:**  
+  Integrated **Grad-CAM** generates heatmaps to visualize the decision-making process.
+
+---
+
+### Key Algorithms and Technologies
 
 | Component | Technology / Algorithm | Description |
 | :--- | :--- | :--- |
