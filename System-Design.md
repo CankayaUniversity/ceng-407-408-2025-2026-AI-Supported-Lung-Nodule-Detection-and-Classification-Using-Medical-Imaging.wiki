@@ -1,55 +1,110 @@
-System Design
-Overview
-The LungXai project offers an end-to-end, explainable deep learning pipeline for malignancy risks of lung nodules. The system is designed to process raw DICOM files to provide clinically meaningful predictions and visual descriptions.
 
-The project's core architecture is built on a 2.5D Hybrid Architecture that balances programming system with 3D spatial coupling. The entire development process, from data preprocessing to presentation, was carried out using the MONAI (Medical Open Network for AI) ecosystem.
+### System Design Overview
 
-Architecture: Why 2.5D?
-Traditional 2D CNNs are volumetrically deficient in remoteness, while full 3D CNNs require very high programming power. The 2.5D approach used in this project allows for local 3D coupling capture in the model by combining several consecutive CT slices.
+The LungXAI project offers an end-to-end, explainable deep learning pipeline for assessing
+malignancy risks of lung nodules. The system is designed to process raw DICOM files and
+provide clinically meaningful predictions along with visual explanations.
 
-Efficiency: Requires less GPU capacity and has a shorter training time compared to 3D models.
+The project's core architecture is built on a **2.5D Hybrid Architecture**, which balances
+computational efficiency with 3D spatial coupling. The entire development process, from
+data preprocessing to result presentation, was carried out using the **MONAI (Medical Open
+Network for AI)** ecosystem.
 
-Performance: Studies have shown that 2.5D models exhibit comparable or superior diagnostic performance compared to full 3D models.
+---
 
-System Pipeline
-The system basically consists of four main stages: Data Loading and Preprocessing, Segmentation, Classification, and Explainability (XAI).
+### Architecture: Why 2.5D?
 
-(The "Tumor Segmentation and Classification Processing Pipeline Flowchart" image from your document is shown here)
+Traditional 2D convolutional neural networks (CNNs) are volumetrically limited, while full
+3D CNNs require very high computational resources. The 2.5D approach used in this project
+allows the model to capture local 3D spatial context by combining several consecutive CT
+slices.
 
-1. Data Loading and Preprocessing
-This is the stage of adapting raw treatment rates to the model.
+- **Efficiency:**  
+  Requires less GPU capacity and shorter training time compared to full 3D models.
 
-DICOM/NIfTI Loading: Raw data is loaded and 3D lung volumes are created.
+- **Performance:**  
+  Studies have shown that 2.5D models exhibit comparable or superior diagnostic performance
+  compared to full 3D models.
 
-HU Normalization: Image images are normalized in Hounsfield Unit (HU) performance in the range [-1000, 400] and divided into 0-1 chunks.
+---
 
-Resampling: Voxel sizes are converted to isotropic 1 mm³.
+### System Pipeline
 
-Slice Selection and Stacking: 2.5D stacks are created by combining sections of nodules and adjacent sections.
+The system consists of four main stages:
 
-Cropting: Processing is performed at 64x64 or 128x128 intervals focused on the relevant region (ROI).
+1. **Data Loading and Preprocessing**
+2. **Segmentation**
+3. **Classification**
+4. **Explainability (XAI)**
 
-2. Segmentation (Tumor Detection)
-The purpose of this module is to isolate cells from the lung image.
+*(The "Tumor Segmentation and Classification Processing Pipeline Flowchart" is presented
+here.)*
 
-Model: SegResNet (or UNet) architecture is used.
+---
 
-Option: The model generates a binary mask that defines the tumor region.
+### Data Loading and Preprocessing
 
-Post-Processing: The generated mask is multiplied by the original image (element-based multiplication) to obtain an ROI containing only tumor tissue and background noise.
+This stage adapts raw medical imaging data to a format suitable for model input.
 
-3. Classification (Malignancy Assessment)
-This module uses the ROI ratios from the segmentation stage to predict malignancy (good/poor ability).
+- **DICOM/NIfTI Loading:**  
+  Raw data is loaded and reconstructed into 3D lung volumes.
 
-Model: DenseNet121 (adapted for 2.5D input channels).
+- **HU Normalization:**  
+  Image intensities are normalized in Hounsfield Unit (HU) range **[-1000, 400]** and scaled
+  to **[0, 1]**.
 
-Input: Pre-processed and fragmented nodule patches (patches).
+- **Resampling:**  
+  Voxel sizes are converted to isotropic **1 mm³** resolution.
 
-Output: Benign or Malignant signs.
+- **Slice Selection and Stacking:**  
+  2.5D stacks are created by combining nodule slices with adjacent slices.
 
-4. Explainability (XAI)
-Modeling decisions are visualized to ensure clinical confidence and overcome the "black box" problem.
+- **Cropping:**  
+  Processing is performed on **64×64** or **128×128** regions focused on the relevant
+  region of interest (ROI).
 
-Techniques: Grad-CAM, Integrated Gradients.
+---
 
-Output: Heat maps are generated showing the regions where the model focuses on decision-making. These maps provide radiologists with the decision ranges of their models.
+### Segmentation (Tumor Detection)
+
+The purpose of this module is to isolate the tumor region from the lung image.
+
+- **Model:**  
+  SegResNet (or UNet) architecture is used.
+
+- **Output:**  
+  The model generates a binary mask that defines the tumor region.
+
+- **Post-Processing:**  
+  The generated mask is multiplied element-wise with the original image to obtain an ROI
+  containing tumor tissue while suppressing background structures.
+
+---
+
+### Classification (Malignancy Assessment)
+
+This module uses the ROI outputs from the segmentation stage to predict malignancy.
+
+- **Model:**  
+  DenseNet121 adapted for 2.5D input channels.
+
+- **Input:**  
+  Preprocessed and cropped nodule patches.
+
+- **Output:**  
+  Binary classification result: **Benign** or **Malignant**.
+
+---
+
+### Explainability (XAI)
+
+Model decisions are visualized to ensure clinical confidence and to address the "black box"
+problem associated with deep learning systems.
+
+- **Techniques:**  
+  - Grad-CAM  
+  - Integrated Gradients
+
+- **Output:**  
+  Heatmaps highlighting the regions where the model focuses during decision-making. These
+  visualizations provide radiologists with insight into the model’s prediction rationale.
