@@ -26,12 +26,3 @@ This project aims to develop an AI-supported medical imaging system capable of d
 The ultimate goal is to assist radiologists in early lung cancer detection and enhance diagnostic accuracy through a transparent, efficient, and user-friendly tool.
 
 
-Documentation Structure
-- [1. Introduction](./Introduction)
-- [2. System Requirements](./System-Requirements)
-- [3. System Design](./System-Design)
-- [4. Implementation](./Implementation)
-- [5. Testing and Evaluation](./Testing-and-Evaluation)
-- [6. Results and Discussion](./Results-and-Discussion)
-- [7. Conclusion and Future Work](./Conclusion-and-Future-Work)
-- [8. References](./References)
