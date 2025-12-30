@@ -40,4 +40,5 @@ This project aims to develop an AI-supported medical imaging system capable of d
 
 The ultimate goal is to assist radiologists in early lung cancer detection and enhance diagnostic accuracy through a transparent, efficient, and user-friendly tool.
 
+## Content
 
