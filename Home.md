@@ -43,3 +43,7 @@ The ultimate goal is to assist radiologists in early lung cancer detection and e
 ## Content
 
 [Final Report PDF](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-AI-Supported-Lung-Nodule-Detection-and-Classification-Using-Medical-Imaging/blob/main/Final_Report.pdf)
+
+## Project Presentation
+
+[Project Presentation](https://github.com/user-attachments/files/28407927/LungXAI_bitiris_duzenlenmis_v2.pptx)
