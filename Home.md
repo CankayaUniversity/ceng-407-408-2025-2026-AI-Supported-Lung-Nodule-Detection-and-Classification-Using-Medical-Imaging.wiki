@@ -32,6 +32,9 @@ Department of Computer Engineering, Çankaya University
 **CENG 407 – Software Development Project I**   
 Fall 2025–2026  
 
+**CENG 408 – Software Development Project II**   
+Spring 2025-2026
+
 ---
 
 ## Abstract
