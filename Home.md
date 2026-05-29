@@ -50,3 +50,7 @@ The ultimate goal is to assist radiologists in early lung cancer detection and e
 ## Project Presentation
 
 [Project Presentation](https://github.com/user-attachments/files/28407927/LungXAI_bitiris_duzenlenmis_v2.pptx)
+
+## Project Demo
+
+[Project Demo](https://www.youtube.com/watch?v=G2ckfRag_Pc)
