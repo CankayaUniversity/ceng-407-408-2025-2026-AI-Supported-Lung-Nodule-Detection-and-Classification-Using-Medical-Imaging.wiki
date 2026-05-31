@@ -54,3 +54,7 @@ The ultimate goal is to assist radiologists in early lung cancer detection and e
 ## Project Demo
 
 [Project Demo](https://www.youtube.com/watch?v=G2ckfRag_Pc)
+
+## Project Poster
+
+[afiş.pdf](https://github.com/user-attachments/files/28436242/afis.pdf)
